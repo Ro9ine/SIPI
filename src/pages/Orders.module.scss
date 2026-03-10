@@ -1,0 +1,21 @@
+.content {
+  text-transform: uppercase;
+  padding: 40px;
+
+  h1 {
+    margin: 0;
+  }
+}
+
+.search {
+  display: flex;
+  margin-bottom: 40px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sneakers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}

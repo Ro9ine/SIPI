@@ -1,0 +1,42 @@
+.cartEmpty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  flex: 1;
+  flex-direction: column;
+}
+
+.greenButton {
+  position: relative;
+  width: 100%;
+  height: 55px;
+  background: #9dd558;
+  border-radius: 18px;
+  border: 0;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background 0.2s;
+  cursor: pointer;
+
+  &:hover {
+    background: #a8e05e;
+  }
+
+  &:active {
+    background: #8bc74a;
+  }
+
+  img {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.15s ease-in-out;
+  }
+
+  &:hover img {
+    transform: translateY(-50%) translateX(5px);
+  }
+}

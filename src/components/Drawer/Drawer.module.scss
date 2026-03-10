@@ -1,0 +1,254 @@
+.overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.drawer {
+  position: absolute;
+  width: 420px;
+  height: 100%;
+  right: 0;
+  background: #ffffff;
+  box-shadow: -10px 4px 24px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+
+  .greenButton {
+    position: relative;
+    width: 100%;
+    height: 55px;
+    background: #9dd558;
+    border-radius: 18px;
+    border: 0;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    transition: background 0.2s;
+
+    &:disabled {
+      animation: buttonLoading 0.6s ease-in-out infinite;
+    }
+
+    &:hover:not(:disabled) {
+      background: #a8e05e;
+      cursor: pointer;
+      img {
+        transform: translateX(5px);
+      }
+    }
+
+    &:active:not(:disabled) {
+      background: #8bc74a;
+    }
+
+    img {
+      position: absolute;
+      right: 30px;
+      top: 20px;
+      transition: transform 0.15s ease-in-out;
+    }
+  }
+
+  .items {
+    flex: 1;
+    overflow: auto;
+    margin-bottom: 40px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 24px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+
+    img {
+      &:hover {
+        cursor: pointer;
+      }
+    }
+  }
+}
+
+.cartTotalBlock {
+  ul {
+    padding: 0;
+    margin-bottom: 40px;
+
+    div {
+      flex: 1;
+      height: 1px;
+      border-bottom: 1px dashed #dfdfdf;
+      position: relative;
+      top: -4px;
+      margin: 0 7px;
+    }
+
+    li {
+      display: flex;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+  }
+}
+
+.cartItem {
+  display: flex;
+  align-items: center;
+  border: 1px solid #f3f3f3;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 0 20px;
+  margin-bottom: 20px;
+  position: relative;
+
+  .cartItemImg {
+    margin-right: 20px;
+    height: 70px;
+    width: 70px;
+    background-size: contain;
+    background-position: 0 10px;
+    background-repeat: no-repeat;
+  }
+
+  .cartItemText {
+    margin: 20px;
+
+    p {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    b {
+      font-size: 14px;
+    }
+  }
+
+  .btnRemove {
+    opacity: 0.5;
+    transition: opacity 0.15s ease-in-out;
+    cursor: pointer;
+    box-sizing: border-box;
+    outline: none;
+    position: absolute;
+    right: 15px;
+    width: 18px;
+    height: 18px;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+.btnRemove {
+  opacity: 0.5;
+  transition: opacity 0.15s ease-in-out;
+  cursor: pointer;
+  box-sizing: border-box;
+  outline: none;
+  width: 18px;
+  height: 18px;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+@keyframes buttonLoading {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.orderFormOverlay {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orderFormDrawer {
+  background: #fff;
+  border-radius: 20px;
+  padding: 30px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+
+  h3 {
+    margin: 0 0 20px;
+    font-size: 20px;
+  }
+
+  form label {
+    display: block;
+    margin-bottom: 16px;
+    font-size: 14px;
+
+    .required {
+      color: #e53935;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 6px;
+      padding: 12px 14px;
+      border: 1px solid #f3f3f3;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    .formError {
+      display: block;
+      color: #e53935;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+  }
+}
+
+.orderFormActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+
+  button {
+    flex: 1;
+  }
+}
+
+.grayButton {
+  height: 55px;
+  border-radius: 18px;
+  border: 1px solid #ddd;
+  background: #f5f5f5;
+  color: #333;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background: #eee;
+  }
+}
